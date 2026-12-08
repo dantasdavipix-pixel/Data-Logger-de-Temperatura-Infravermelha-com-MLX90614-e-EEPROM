@@ -1,11 +1,12 @@
 # Data-Logger-de-Temperatura-Infravermelha-com-MLX90614-e-EEPROM
 O ThermoLog 2H é um programa para Arduino que monitora a temperatura de uma máquina, sem contato, durante 2 horas, usando o sensor infravermelho MLX90614. As leituras são gravadas na EEPROM do Arduino, então os dados continuam salvos mesmo sem energia e podem ser exportados depois para gerar gráficos.
+
+```c++
 #include <Wire.h>
 #include <Adafruit_MLX90614.h>
 #include <EEPROM.h>
 
 Adafruit_MLX90614 mlx = Adafruit_MLX90614();
-
 // ---------- Configuração ----------
 const float EMISSIVITY = 0.95;
 const unsigned long MONITOR_TIME_MS = 7200000UL;   // 2 horas
@@ -154,3 +155,4 @@ void loop() {
 
   handleSerial();
 }
+```
